@@ -1,0 +1,303 @@
+:root{
+    --azul-claro:#007BFF;
+    --amarillo:#FFC000;
+    --naranja:#FF7B00;
+    --azul-opaco:#405F80;
+    --header-height:42px;
+    --veige:#807040;
+
+}
+*{
+    padding: 0;
+    margin: 0;
+}
+
+button {
+
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+
+}
+.encabezado-superior {
+    position: fixed;          /* Se queda clavado aunque hagas zoom/scroll */
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+   
+    display: flex;
+    width: 100%;
+    height: var(--header-height); /* 10% del alto de la ventana del navegador */
+   
+    padding: 0;
+    margin:0;
+    align-items: center;
+    box-sizing: border-box;
+
+
+
+}
+
+.flex-div{
+    flex-shrink: 0;
+    position:sticky; 
+    display:flex;
+    flex:wrap;
+    flex-direction: row;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin:0;
+    border-bottom: 1px solid #090808 ;
+    background-image: url(../img/Fondo\ Arcoiris\ Aesthetic.jpeg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+   object-fit: contain;
+
+   
+}
+.flex-div:nth-child(0){
+   padding-top:50px;
+    
+        
+   
+}
+
+body {
+    margin: 0;
+    padding-top: var(--header-height);
+    
+}
+.logo {
+    flex-shrink: 0;
+    width: 20%;
+    min-width: 40%; /* Espacio para el logo */
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    object-fit: contain;
+    border: none;
+ 
+}
+.logo>img {
+    padding: 0;
+    margin: 0;
+    max-height: 100%; /* Asegura que la imagen no se salga del alto */
+    max-width: 80%;
+   object-fit: contain;
+  
+}
+.menu {
+
+    flex: 1;
+    width: 80%; /* Tu menú ahora ocupa el 80% */
+    height: var(--header-height);
+    display: grid;
+    /* Ajustamos el minmax para que los botones tengan sentido (100px) */
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 0px;
+    align-items: center;
+    overflow: hidden;
+    background-color: var(--azul-opaco);
+   
+    
+}
+.partes {
+    height: 100%; 
+    width: 100%;/* Importante: quitamos el 150px fijo para que no desborde el 10% */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: transparent; /* Opcional, para que luzca como menú limpio */
+    overflow: hidden; 
+/* Si el texto no entra, se corta (no desborda) */
+    white-space: nowrap;   
+    text-overflow: ellipsis;
+    
+}
+.menu :nth-child(even){
+    background-color: var(--veige);
+}
+
+
+
+.boton {
+    
+    background-color:inherit;
+/*     color: white;    */
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: bold;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    margin:0;
+    text-decoration: none;
+    color:var(--azul-claro);
+    font-size: 15px;
+    cursor: pointer;
+    
+      transition: all 0.3s   ;
+    /* line-height: 1;/* El botón ocupará el 80% de su contenedor */ 
+}
+.boton a{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    color: inherit;
+    text-decoration: inherit;
+    inset: 0
+    
+   
+}
+
+.boton:hover{
+    
+    background-image :linear-gradient(to bottom,transparent, rgba(0, 0, 0, 0.334), transparent) ;
+    color:var(--amarillo);
+  
+    text-shadow: 2px 2px 4px #000000;
+
+    
+}
+
+
+   
+
+
+.main{
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    
+}
+
+.seccion-1{
+    position: fixed;
+    min-height: calc(100vh - var(--header-height));
+    left: 0;
+    width: 200px;
+    bottom: 0;
+    background-color: var(--azul-opaco);
+    border-right: 1px solid var(--veige);
+    padding: 16px;
+    box-sizing: border-box;
+    overflow-y:hidden ;
+    z-index: 100;
+    object-fit: contain;
+   
+}
+.seccion-2{
+    margin-left: 200px;
+    margin-right: 200px;
+   min-height: calc(100vh - var(--header-height));
+
+    padding: 24px;
+    box-sizing: border-box;
+    z-index: 100;
+}
+
+.seccion-3 {
+    position: fixed;
+    top:var(--header-height);
+    width: 200px;
+    right: 0;
+   
+    bottom: 0;
+    overflow-y: auto;
+    background-color: #f8f4f0;
+    border-left: 1px solid #ddd;
+    padding: 16px;
+    box-sizing: border-box;
+    z-index: 100;
+}
+
+
+
+
+body {
+  font-family: Arial, sans-serif;
+  padding: 40px;
+  background: #f0f0f0;
+}
+
+.menu-container {
+  max-width: 400px;
+  margin: auto;
+}
+
+/* Hamburger Button */
+.hamburger {
+  width: 30px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  padding: 2px;
+}
+
+.bar {
+  width: 100%;
+  height: 4px;
+  background: #333;
+  border-radius: 4px;
+  position: absolute;
+  left: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.top {
+  top: 2px;
+}
+
+.middle {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.bottom {
+  bottom: 2px;
+}
+
+/* When active (menu open) */
+.hamburger.active .top {
+  transform: translateY(12px) rotate(45deg);
+}
+
+.hamburger.active .middle {
+  opacity: 0;
+}
+
+.hamburger.active .bottom {
+  transform: translateY(-12px) rotate(-45deg);
+}
+
+/* Menu Panel */
+.menu1 {
+  margin-top: 50px;
+  background: white;
+  padding: 15px;
+  max-height: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  transition: max-height 0.35s ease, padding 0.3s ease;
+}
+
+.menu.open {
+  max-height: 200px;
+  padding: 20px;
+}
+/* Hamburger toggle para seccion-1 */
+.seccion-1 {
+  transition: width 0.35s ease;
+}
+.seccion-1.collapsed {
+  width: 10vw;
+  overflow: hidden;
+  padding: 0;
+}
